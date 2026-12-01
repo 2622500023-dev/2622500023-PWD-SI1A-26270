@@ -15,14 +15,10 @@ $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) { 
   $dataKontak[] = $baris; 
 } 
-// P11: Pengujian sementara hasil pengambilan data. 
-echo "<pre>"; 
 
 // P12: Mengambil dan memvalidasi data formulir. 
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-  // Pemrosesan data formulir dilakukan di dalam blok ini. 
-} 
 
 // Mengambil data teks dari formulir. 
 $nama = is_string($_POST["nama"] ?? null) 
@@ -53,11 +49,17 @@ $pesan = is_string($_POST["pesan"] ?? null)
   ? trim($_POST["pesan"]) 
   : ""; 
 
- // Checkbox dapat mengirimkan lebih dari satu nilai. 
-  if (!is_array($minat)) { 
-    $minat = []; 
-  } 
- 
+ // Mengambil data checkbox. 
+$minatInput = $_POST["minat"] ?? []; 
+$minatValid = []; 
+if (is_array($minatInput)) { 
+foreach ($minatInput as $pilihan) { 
+if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) { 
+$minatValid[] = $pilihan; 
+} 
+} 
+}
+
     // Validasi nama.
     if (strlen($nama) < 3 || strlen($nama) > 50) {
       $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
@@ -92,6 +94,14 @@ $pesan = is_string($_POST["pesan"] ?? null)
     if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
       $errors[] = "Jenis pesan tidak valid.";
     }
+
+    // Validasi topik yang diminati.
+    if (count($minatValid) === 0) {
+      $errors[] = "Pilih minimal satu topik yang diminati.";
+    }
+
+    // Menggabungkan pilihan minat menjadi satu teks.
+    $minat = implode(", ", $minatValid);
 
     // Validasi program studi.
     if (!in_array($prodi, ["SI", "TI"], true)) {

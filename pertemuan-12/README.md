@@ -41,3 +41,9 @@
 - Memeriksa format email menggunakan "filter_var()".
 - Memvalidasi semester, tanggal, jenis pesan, program studi, dan isi pesan.
 - Menampung pesan kesalahan ke dalam larik "$errors".
+
+## 8. Mengolah dan Memvalidasi Pilihan Checkbox
+
+- Mengambil pilihan checkbox minat melalui "$_POST".
+- Memeriksa pilihan yang diterima agar hanya HTML atau CSS.
+- Menggunakan "implode()" untuk menggabungkan pilihan minat menjadi satu teks sebelum disimpan.

@@ -139,7 +139,21 @@ $minatValid[] = $pilihan;
       $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
       if ($stmt) {
-        // E.3 dan E.4: pengikatan parameter dan eksekusi ditulis di sini.
+      // Mengikat nilai ke parameter kueri.
+        mysqli_stmt_bind_param(
+          $stmt,
+          "ssisssss",
+          $nama,
+          $email,
+          $semesterValid,
+          $tanggal,
+          $jenisPesan,
+          $minat,
+          $prodi,
+          $pesan
+        );
+
+        // E.4: eksekusi statement ditulis di bawah ini.
       } else {
         $_SESSION["form_errors"] = [
           "Kueri penyimpanan data gagal disiapkan."

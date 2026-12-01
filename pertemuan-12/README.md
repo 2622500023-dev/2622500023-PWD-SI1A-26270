@@ -66,3 +66,9 @@
 - Menambahkan fungsi "mysqli_prepare()" pada proses penyimpanan data.
 - Menggunakan koneksi database dari "koneksi.php" dan kueri INSERT yang telah disiapkan.
 - Menambahkan penanganan apabila persiapan statement mengalami kegagalan.
+
+## 12. Mengikat Parameter Menggunakan MySQLi
+
+- Menambahkan fungsi "mysqli_stmt_bind_param()" untuk menghubungkan nilai variabel dengan placeholder.
+- Menentukan tipe data parameter menggunakan format "ssisssss".
+- Menyesuaikan urutan variabel dengan kolom pada kueri INSERT.

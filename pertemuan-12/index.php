@@ -24,14 +24,34 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   // Pemrosesan data formulir dilakukan di dalam blok ini. 
 } 
 
-$nama = trim((string) ($_POST['nama'] ?? '')); 
-$email = trim((string) ($_POST['email'] ?? '')); 
-$semesterForm = trim((string) ($_POST['semester'] ?? '')); 
-$jenisPesan = trim((string) ($_POST['jenis_pesan'] ?? '')); 
-$prodi = trim((string) ($_POST['prodi'] ?? '')); 
-$pesan = trim((string) ($_POST['pesan'] ?? '')); 
-$tanggal = trim((string) ($_POST['tanggal'] ?? '')); 
-$minat = $_POST['minat'] ?? []; 
+// Mengambil data teks dari formulir. 
+$nama = is_string($_POST["nama"] ?? null) 
+  ? trim($_POST["nama"]) 
+  : ""; 
+ 
+$email = is_string($_POST["email"] ?? null) 
+  ? trim($_POST["email"]) 
+  : ""; 
+ 
+$semesterForm = is_string($_POST["semester"] ?? null) 
+  ? trim($_POST["semester"]) 
+  : ""; 
+ 
+$tanggal = is_string($_POST["tanggal"] ?? null) 
+  ? trim($_POST["tanggal"]) 
+  : ""; 
+ 
+$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) 
+  ? trim($_POST["jenis_pesan"]) 
+  : ""; 
+ 
+$prodi = is_string($_POST["prodi"] ?? null) 
+  ? trim($_POST["prodi"]) 
+  : ""; 
+ 
+$pesan = is_string($_POST["pesan"] ?? null) 
+  ? trim($_POST["pesan"]) 
+  : ""; 
 
  // Checkbox dapat mengirimkan lebih dari satu nilai. 
   if (!is_array($minat)) { 

@@ -28,3 +28,9 @@
 
 - Menambahkan pemeriksaan "$_SERVER["REQUEST_METHOD"]" pada proses formulir.
 - Memastikan pemrosesan data hanya dilakukan ketika formulir dikirim menggunakan metode POST.
+
+## 6. Mengambil dan Menormalisasi Data Formulir
+
+- Mengambil data formulir menggunakan variabel "$_POST".
+- Menggunakan "is_string()" dan "trim()" untuk memeriksa serta merapikan nilai masukan.
+- Menyiapkan data nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.

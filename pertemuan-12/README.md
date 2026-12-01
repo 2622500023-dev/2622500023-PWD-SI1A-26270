@@ -12,3 +12,9 @@
 - Memeriksa struktur dan kelengkapan berkas pada direktori pertemuan 12.
 - Menjalankan Laragon dan mengaktifkan layanan Apache serta MySQL.
 - Membuka aplikasi melalui localhost untuk memastikan halaman dapat diakses.
+
+## 3. Memeriksa Kesiapan Database dan Tabel Kontak
+
+- Memeriksa database "db_pwd_nim" melalui phpMyAdmin.
+- Memastikan tabel "tbl_kontak_nim" tersedia.
+- Memeriksa struktur kolom, primary key, AUTO_INCREMENT, serta data yang tersimpan.

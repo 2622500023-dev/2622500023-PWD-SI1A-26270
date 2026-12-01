@@ -90,3 +90,18 @@
 - Mengirim formulir dan memeriksa pesan hasil penyimpanan.
 - Memeriksa tabel "tbl_kontak_nim" melalui phpMyAdmin untuk memastikan data baru tersimpan.
 - Memeriksa kode penanganan apabila proses INSERT mengalami kegagalan.
+
+## 16. Menerapkan PRG, Flash Message, dan Old Input
+
+- Menerapkan pola Post-Redirect-Get (PRG) setelah formulir dikirim.
+- Menambahkan "header("Location: index.php#contact")" untuk mengarahkan kembali halaman.
+- Menggunakan session untuk menyimpan dan menampilkan flash message.
+- Mempertahankan nilai formulir sebelumnya menggunakan old input ketika validasi atau penyimpanan gagal.
+- Menggunakan "htmlspecialchars()" untuk mengamankan nilai masukan yang ditampilkan kembali.
+
+## 17. Menguji PRG, Flash Message, dan Old Input
+
+- Menguji pengiriman formulir dengan data valid dan memeriksa pesan keberhasilan.
+- Memeriksa pesan kesalahan ketika formulir dikirim menggunakan data tidak valid.
+- Memastikan nilai formulir sebelumnya tetap ditampilkan ketika terjadi kesalahan.
+- Memeriksa agar halaman tidak mengirim ulang data POST ketika dimuat ulang.

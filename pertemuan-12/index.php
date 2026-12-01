@@ -372,7 +372,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
               name="nama" 
               placeholder="Masukkan nama lengkap" 
               minlength="3" 
-              maxlength="50" 
+              maxlength="50"
+              value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
               required>
           </div> 
  
@@ -383,6 +384,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     id="email" 
                     name="email" 
                     placeholder="nama@email.com" 
+                    value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                     required> 
           </div> 
  
@@ -394,6 +396,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     name="semester" 
                     min="1" 
                     max="14" 
+                    value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                     required> 
           </div> 
 
@@ -403,6 +406,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                     type="date" 
                     id="tanggal" 
                     name="tanggal" 
+                    value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                     required> 
           </div>
 
@@ -410,17 +414,21 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
             <p>Jenis Pesan</p> 
             <input type="radio" id="pertanyaan" name="jenis_pesan" 
                     value="pertanyaan" required> 
+              <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
             <label for="pertanyaan">Pertanyaan</label> 
             <input type="radio" id="saran" name="jenis_pesan" 
                     value="saran"> 
+              <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?>
             <label for="saran">Saran</label> 
           </div>
 
           <div class="form-group"> 
             <p>Topik yang Diminati</p> 
             <input type="checkbox" id="minat-html" name="minat[]" value="HTML"> 
+            <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : "" ?>
             <label for="minat-html">HTML</label> 
             <input type="checkbox" id="minat-css" name="minat[]" value="CSS"> 
+            <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : "" ?>
             <label for="minat-css">CSS</label> 
           </div>
 
@@ -428,8 +436,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
             <label for="prodi">Program Studi</label><br> 
             <select class="input-form" id="prodi" name="prodi" required> 
               <option value="">-- Pilih Program Studi --</option> 
-              <option value="SI">Sistem Informasi</option> 
-              <option value="TI">Teknik Informatika</option> 
+              <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+              <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
             </select> 
           </div>
 
@@ -441,7 +449,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                       maxlength="300" 
                       placeholder="Tulis pesan Anda" 
                       required
-            ></textarea> 
+                      ><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
           </div>
 
           <button type="submit">Kirim</button>

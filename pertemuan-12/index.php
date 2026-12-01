@@ -6,11 +6,12 @@ require_once("koneksi.php"); # P11
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ. 
 $sql = "SELECT * FROM tbl_kontak_2622500023"; 
 $hasil = mysqli_query($koneksi, $sql); 
-// P11: Memeriksa keberhasilan kueri SELECT. 
+
 if (!$hasil) { 
   die("Kueri SELECT gagal dijalankan."); 
 } 
-// P11: Mengambil hasil kueri sebagai larik asosiatif. 
+
+// P11
 $dataKontak = []; 
 while ($baris = mysqli_fetch_assoc($hasil)) { 
   $dataKontak[] = $baris; 
@@ -52,12 +53,13 @@ $pesan = is_string($_POST["pesan"] ?? null)
  // Mengambil data checkbox. 
 $minatInput = $_POST["minat"] ?? []; 
 $minatValid = []; 
+
 if (is_array($minatInput)) { 
-foreach ($minatInput as $pilihan) { 
-if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) { 
-$minatValid[] = $pilihan; 
-} 
-} 
+  foreach ($minatInput as $pilihan) { 
+    if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) { 
+      $minatValid[] = $pilihan; 
+    } 
+  } 
 }
 
     // Validasi nama.
@@ -86,6 +88,7 @@ $minatValid[] = $pilihan;
         (int) $bagianTanggal[0]
       );
     }
+
     if (!$tanggalValid) {
       $errors[] = "Tanggal kunjungan tidak valid.";
     }
@@ -157,32 +160,43 @@ $minatValid[] = $pilihan;
         if (mysqli_stmt_execute($stmt)) {
           $_SESSION["status_validasi"] =
             "Data berhasil disimpan ke database.";
+
           unset($_SESSION["form_errors"]);
           unset($_SESSION["old_input"]);
         } else {
           $_SESSION["form_errors"] = [
             "Data gagal disimpan ke database."
           ];
+
           $_SESSION["old_input"] = $oldInput;
           unset($_SESSION["status_validasi"]);
         }
 
-      // Menutup statement setelah hasil eksekusi diperiksa.
         mysqli_stmt_close($stmt);
-        
       } else {
         $_SESSION["form_errors"] = [
           "Kueri penyimpanan data gagal disiapkan."
         ];
+
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
       }
     }
  
-  // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML. 
+  // Mengarahkan kembali browser ke halaman GET. 
   header("Location: index.php#contact"); 
   exit; 
 }
+
+// P12: Mengambil pesan sementara dari session setelah redirect. 
+$errors = $_SESSION["form_errors"] ?? []; 
+$statusValidasi = $_SESSION["status_validasi"] ?? ""; 
+$oldInput = $_SESSION["old_input"] ?? []; 
+ 
+// Menghapus data sementara agar hanya ditampilkan satu kali. 
+unset($_SESSION["form_errors"]); 
+unset($_SESSION["status_validasi"]); 
+unset($_SESSION["old_input"]); 
 
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 
@@ -194,8 +208,10 @@ $semester = 1;
 $ipk = 3.75; 
 $statusAktif = true; 
 $catatanTambahan = null; 
+
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar"; 
 const PROFIL_GITHUB = "2622500023-dev"; 
+
 // Bagian 2: Operator 
 $batasSemester = 8; 
 $sisaSemester = $batasSemester - $semester;
@@ -428,10 +444,26 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
             ></textarea> 
           </div>
 
-          <button type="submit">Kirim</button> 
-          <button type="reset">Batal</button> 
-          <p class="form-feedback" data-form-feedback aria-live="polite"></p> 
-        </form> 
+          <button type="submit">Kirim</button>
+          <button type="reset">Batal</button>
+
+<?php if ($statusValidasi !== ""): ?>
+  <p class="form-feedback-success">
+    <?= bersihkan($statusValidasi); ?>
+  </p>
+<?php endif; ?>
+
+<?php if (!empty($errors)): ?>
+  <div class="form-feedback-error">
+    <ul>
+      <?php foreach ($errors as $error): ?>
+        <li><?= bersihkan($error); ?></li>
+      <?php endforeach; ?>
+    </ul>
+  </div>
+<?php endif; ?>
+
+<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
         <article id="hasilKontak" class="submission-result" aria-live="polite"> 
   <h3>Data Kontak dari Basis Data</h3> 

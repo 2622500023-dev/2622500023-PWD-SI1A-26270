@@ -83,3 +83,10 @@
 
 - Menambahkan fungsi "mysqli_stmt_close()" setelah pemeriksaan hasil eksekusi.
 - Memastikan statement ditutup setelah proses penyimpanan selesai.
+
+## 15. Menguji Penyimpanan Data dan Penanganan Kegagalan INSERT
+
+- Mengisi formulir menggunakan data yang memenuhi aturan validasi.
+- Mengirim formulir dan memeriksa pesan hasil penyimpanan.
+- Memeriksa tabel "tbl_kontak_nim" melalui phpMyAdmin untuk memastikan data baru tersimpan.
+- Memeriksa kode penanganan apabila proses INSERT mengalami kegagalan.

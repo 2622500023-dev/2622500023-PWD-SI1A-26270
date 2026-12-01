@@ -54,3 +54,9 @@
 - Memeriksa hasil validasi nama, email, semester, tanggal, dan pilihan checkbox.
 - Memeriksa pesan kesalahan yang dihasilkan PHP.
 - Mengembalikan atribut validasi formulir ke kondisi semula setelah pengujian.
+
+## 10. Menentukan Kueri INSERT Data Kontak
+
+- Menambahkan perintah SQL "INSERT INTO" untuk menyimpan data ke tabel "tbl_kontak_nim".
+- Menentukan delapan kolom data yang akan disimpan.
+- Menggunakan placeholder tanda tanya ("?") untuk setiap nilai parameter.

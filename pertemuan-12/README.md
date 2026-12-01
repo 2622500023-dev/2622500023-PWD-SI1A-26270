@@ -34,3 +34,10 @@
 - Mengambil data formulir menggunakan variabel "$_POST".
 - Menggunakan "is_string()" dan "trim()" untuk memeriksa serta merapikan nilai masukan.
 - Menyiapkan data nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+
+## 7. Menerapkan Validasi Sisi Peladen
+
+- Menambahkan validasi nama berdasarkan panjang karakter.
+- Memeriksa format email menggunakan "filter_var()".
+- Memvalidasi semester, tanggal, jenis pesan, program studi, dan isi pesan.
+- Menampung pesan kesalahan ke dalam larik "$errors".

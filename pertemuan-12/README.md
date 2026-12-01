@@ -72,3 +72,9 @@
 - Menambahkan fungsi "mysqli_stmt_bind_param()" untuk menghubungkan nilai variabel dengan placeholder.
 - Menentukan tipe data parameter menggunakan format "ssisssss".
 - Menyesuaikan urutan variabel dengan kolom pada kueri INSERT.
+
+## 13. Menjalankan Kueri INSERT Menggunakan MySQLi
+
+- Menambahkan fungsi "mysqli_stmt_execute()" untuk menjalankan proses penyimpanan data.
+- Menambahkan kondisi untuk memeriksa keberhasilan atau kegagalan INSERT.
+- Menyimpan pesan keberhasilan atau kesalahan melalui session.

@@ -153,7 +153,21 @@ $minatValid[] = $pilihan;
           $pesan
         );
 
-        // E.4: eksekusi statement ditulis di bawah ini.
+        // Menjalankan kueri INSERT.
+        if (mysqli_stmt_execute($stmt)) {
+          $_SESSION["status_validasi"] =
+            "Data berhasil disimpan ke database.";
+          unset($_SESSION["form_errors"]);
+          unset($_SESSION["old_input"]);
+        } else {
+          $_SESSION["form_errors"] = [
+            "Data gagal disimpan ke database."
+          ];
+          $_SESSION["old_input"] = $oldInput;
+          unset($_SESSION["status_validasi"]);
+        }
+
+        // E.5: mysqli_stmt_close($stmt) ditulis di bawah ini.
       } else {
         $_SESSION["form_errors"] = [
           "Kueri penyimpanan data gagal disiapkan."

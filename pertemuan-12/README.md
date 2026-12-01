@@ -105,3 +105,11 @@
 - Memeriksa pesan kesalahan ketika formulir dikirim menggunakan data tidak valid.
 - Memastikan nilai formulir sebelumnya tetap ditampilkan ketika terjadi kesalahan.
 - Memeriksa agar halaman tidak mengirim ulang data POST ketika dimuat ulang.
+
+## Penyelesaian Pertemuan 12
+
+- Memeriksa kembali seluruh fungsi CREATE dan READ pada aplikasi.
+- Memastikan data kontak yang berhasil disimpan dapat ditampilkan melalui halaman aplikasi.
+- Memperbarui dokumentasi README pertemuan 12.
+- Memperbarui dan mengekspor database "db_pwd_nim.sql" beserta struktur tabel dan data terbaru.
+- Memastikan seluruh perubahan proyek telah disimpan dan diunggah ke GitHub.

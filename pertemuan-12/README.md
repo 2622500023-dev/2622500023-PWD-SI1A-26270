@@ -78,3 +78,8 @@
 - Menambahkan fungsi "mysqli_stmt_execute()" untuk menjalankan proses penyimpanan data.
 - Menambahkan kondisi untuk memeriksa keberhasilan atau kegagalan INSERT.
 - Menyimpan pesan keberhasilan atau kesalahan melalui session.
+
+## 14. Menutup Statement Setelah Proses INSERT
+
+- Menambahkan fungsi "mysqli_stmt_close()" setelah pemeriksaan hasil eksekusi.
+- Memastikan statement ditutup setelah proses penyimpanan selesai.

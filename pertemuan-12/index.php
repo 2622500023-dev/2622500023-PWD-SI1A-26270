@@ -167,7 +167,9 @@ $minatValid[] = $pilihan;
           unset($_SESSION["status_validasi"]);
         }
 
-        // E.5: mysqli_stmt_close($stmt) ditulis di bawah ini.
+      // Menutup statement setelah hasil eksekusi diperiksa.
+        mysqli_stmt_close($stmt);
+        
       } else {
         $_SESSION["form_errors"] = [
           "Kueri penyimpanan data gagal disiapkan."

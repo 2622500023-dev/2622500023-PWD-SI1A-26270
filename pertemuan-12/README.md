@@ -18,3 +18,8 @@
 - Memeriksa database "db_pwd_nim" melalui phpMyAdmin.
 - Memastikan tabel "tbl_kontak_nim" tersedia.
 - Memeriksa struktur kolom, primary key, AUTO_INCREMENT, serta data yang tersimpan.
+
+## 4. Mengaktifkan Session pada Halaman Utama
+
+- Menambahkan "session_start()" pada bagian awal berkas "index.php".
+- Menyiapkan session untuk menyimpan pesan kesalahan dan informasi sementara selama pemrosesan formulir.

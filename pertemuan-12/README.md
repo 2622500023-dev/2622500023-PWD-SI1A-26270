@@ -23,3 +23,8 @@
 
 - Menambahkan "session_start()" pada bagian awal berkas "index.php".
 - Menyiapkan session untuk menyimpan pesan kesalahan dan informasi sementara selama pemrosesan formulir.
+
+## 5. Menambahkan Pemeriksaan Metode POST
+
+- Menambahkan pemeriksaan "$_SERVER["REQUEST_METHOD"]" pada proses formulir.
+- Memastikan pemrosesan data hanya dilakukan ketika formulir dikirim menggunakan metode POST.

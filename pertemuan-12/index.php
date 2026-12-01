@@ -17,11 +17,13 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 } 
 // P11: Pengujian sementara hasil pengambilan data. 
 echo "<pre>"; 
-var_dump($dataKontak); 
-echo "</pre>"; 
 
-// P7: penggunaan POST
+// P12: Mengambil dan memvalidasi data formulir. 
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  // Pemrosesan data formulir dilakukan di dalam blok ini. 
+} 
+
 $nama = trim((string) ($_POST['nama'] ?? '')); 
 $email = trim((string) ($_POST['email'] ?? '')); 
 $semesterForm = trim((string) ($_POST['semester'] ?? '')); 

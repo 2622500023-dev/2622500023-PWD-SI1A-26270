@@ -100,9 +100,6 @@ $minatValid[] = $pilihan;
       $errors[] = "Pilih minimal satu topik yang diminati.";
     }
 
-    // Menggabungkan pilihan minat menjadi satu teks.
-    $minat = implode(", ", $minatValid);
-
     // Validasi program studi.
     if (!in_array($prodi, ["SI", "TI"], true)) {
       $errors[] = "Program studi tidak valid.";
@@ -113,22 +110,44 @@ $minatValid[] = $pilihan;
       $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
     }
 
-// Menyiapkan kueri INSERT. 
-$sqlInsert = "INSERT INTO tbl_kontak_nim 
-              (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?)"; 
+    // Menyimpan input untuk ditampilkan kembali jika validasi atau simpan gagal.
+    $oldInput = [
+      "nama"        => $nama,
+      "email"       => $email,
+      "semester"    => $semesterForm,
+      "tanggal"     => $tanggal,
+      "jenis_pesan" => $jenisPesan,
+      "minat"       => $minatValid,
+      "prodi"       => $prodi,
+      "pesan"       => $pesan
+    ];
 
-  // Menyimpan semua data formulir ke dalam satu larik asosiatif di session. 
-  $_SESSION["form_data"] = [ 
-    "nama"         => $nama, 
-    "email"        => $email, 
-    "semester"     => $semesterForm, 
-    "tanggal"      => $tanggal, 
-    "jenis_pesan"  => $jenisPesan, 
-    "minat"        => $minat, 
-    "prodi"        => $prodi, 
-    "pesan"        => $pesan, 
-  ]; 
+    if (count($errors) > 0) {
+      // Menyimpan pesan kesalahan dan input lama ke session.
+      $_SESSION["form_errors"] = $errors;
+      $_SESSION["old_input"] = $oldInput;
+      unset($_SESSION["status_validasi"]);
+    } else {
+      // Menggabungkan pilihan minat menjadi satu teks.
+      $minat = implode(", ", $minatValid);
+
+      // Menyiapkan kueri INSERT.
+      $sqlInsert = "INSERT INTO tbl_kontak_2622500023
+        (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+      $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+      if ($stmt) {
+        // E.3 dan E.4: pengikatan parameter dan eksekusi ditulis di sini.
+      } else {
+        $_SESSION["form_errors"] = [
+          "Kueri penyimpanan data gagal disiapkan."
+        ];
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+      }
+    }
  
   // PRG: mengarahkan kembali ke halaman sebelum menghasilkan keluaran HTML. 
   header("Location: index.php#contact"); 

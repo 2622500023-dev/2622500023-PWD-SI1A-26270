@@ -60,3 +60,9 @@
 - Menambahkan perintah SQL "INSERT INTO" untuk menyimpan data ke tabel "tbl_kontak_nim".
 - Menentukan delapan kolom data yang akan disimpan.
 - Menggunakan placeholder tanda tanya ("?") untuk setiap nilai parameter.
+
+## 11. Menyiapkan Statement Menggunakan mysqli_prepare()
+
+- Menambahkan fungsi "mysqli_prepare()" pada proses penyimpanan data.
+- Menggunakan koneksi database dari "koneksi.php" dan kueri INSERT yang telah disiapkan.
+- Menambahkan penanganan apabila persiapan statement mengalami kegagalan.

@@ -47,3 +47,10 @@
 - Mengambil pilihan checkbox minat melalui "$_POST".
 - Memeriksa pilihan yang diterima agar hanya HTML atau CSS.
 - Menggunakan "implode()" untuk menggabungkan pilihan minat menjadi satu teks sebelum disimpan.
+
+## 9. Menguji Validasi dan Normalisasi Data Formulir
+
+- Menguji pengiriman formulir menggunakan data yang valid dan tidak valid.
+- Memeriksa hasil validasi nama, email, semester, tanggal, dan pilihan checkbox.
+- Memeriksa pesan kesalahan yang dihasilkan PHP.
+- Mengembalikan atribut validasi formulir ke kondisi semula setelah pengujian.

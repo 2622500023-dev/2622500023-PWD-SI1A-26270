@@ -417,7 +417,10 @@ mysqli_stmt_close($stmtEdit);
             <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
         </p>
         
-        <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate> 
+        <form id="contactForm" class="js-contact-form" <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" 
+          <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
+          action="index.php" method="post" novalidate 
+          <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
           <div class="form-group"> 
             <label for="nama">Nama Lengkap</label><br> 
             <input 
@@ -505,9 +508,15 @@ mysqli_stmt_close($stmtEdit);
                       required><?= bersihkan($nilaiForm["pesan"] ?? "") ?> 
             </textarea> 
           </div>
-
+        <?php if ($modeEdit): ?>
+          <p> 
+            Formulir edit sedang dalam tahap penyajian data. 
+            Penyimpanan perubahan akan diterapkan pada P14. 
+          </p> 
+        <?php else: ?> 
           <button type="submit">Kirim</button>
           <button type="reset">Batal</button>
+        <?php endif; ?> 
 
 <?php if ($statusValidasi !== ""): ?>
   <p class="form-feedback-success">

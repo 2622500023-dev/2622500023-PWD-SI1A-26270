@@ -54,3 +54,18 @@ Catatan kendala:
  
 **Catatan kendala:** 
 ["Tidak ada"] 
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak 
+- Nama basis data: db_pwd_2622500023
+- Nama tabel: tbl_kontak_2622500023
+- Atribut primary key: id 
+- Tipe data id: INT 
+- AUTO_INCREMENT: Ya 
+- Jumlah record saat pemeriksaan: [7] 
+- Record yang tersedia untuk pengujian: [7] 
+Hasil pemeriksaan: 
+- Basis data tersedia: Ya 
+- Tabel kontak tersedia: Ya
+- Primary key dan AUTO_INCREMENT sesuai: Ya
+- Record kontak tersedia: Ya
+Catatan: [Tidak ada] 

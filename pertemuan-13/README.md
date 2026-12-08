@@ -159,3 +159,28 @@ SELECT * FROM tbl_kontak_2622500023 WHERE id = ?
  
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+## G.1 Penentuan Sumber Nilai Formulir 
+ 
+**Variabel yang digunakan:** 
+ 
+| Variabel           | Fungsi                                                     | 
+| ------------------ | ---------------------------------------------------------- | 
+| `$modeEdit`        | Menentukan apakah URL memuat parameter `id`                | 
+| `$recordDitemukan` | Menentukan apakah record berhasil diperoleh melalui SELECT | 
+| `$nilaiForm`       | Menentukan sumber nilai awal formulir                      | 
+| `$oldInput`        | Mempertahankan masukan sebelumnya pada formulir tambah     | 
+ 
+**Hasil pemeriksaan kode:** 
+ - Kode pengambilan `$oldInput` dari session: [Tetap tersedia] 
+ - Deklarasi `$modeEdit`: [Sesuai] 
+ - Deklarasi `$recordDitemukan`: [Sesuai] 
+ - Penentuan `$nilaiForm`: [Sesuai] 
+ 
+**Catatan hasil pemeriksaan:** 
+[Pemeriksaan menunjukkan bahwa sumber nilai formulir telah dibedakan dengan benar. Ketika record berhasil ditemukan, formulir menggunakan $dataEdit sebagai sumber nilai awal. Sementara itu, pada mode tambah, formulir tetap menggunakan $oldInput untuk mempertahankan input sebelumnya dari session. Dengan demikian, data record hasil SELECT dan old input dari proses CREATE sudah memiliki sumber nilai yang berbeda.] 
+ 
+**Status pemeriksaan:** [Sesuai] 
+ 
+**Catatan kendala:** 
+["Tidak ada".] 

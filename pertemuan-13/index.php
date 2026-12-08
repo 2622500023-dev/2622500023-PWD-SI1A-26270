@@ -240,6 +240,26 @@ switch ($programStudi) {
 
 // P7: Larik terindeks untuk menyimpan teknologi web yang dipelajari. 
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"]; 
+
+// P13: Menerima dan memvalidasi ID record melalui GET. 
+$pesanEdit = ""; 
+$dataEdit = null; 
+ 
+if (isset($_GET["id"])) { 
+  // Memastikan parameter ID berupa teks. 
+  $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : ""; 
+} 
+// Memvalidasi ID sebagai bilangan bulat positif. 
+$idValid = filter_var( 
+  $idInput, 
+  FILTER_VALIDATE_INT, 
+  ["options" => ["min_range" => 1]] 
+); 
+if ($idValid === false) { 
+  $pesanEdit = "ID data tidak valid."; 
+} else { 
+  // Proses pengambilan satu record berdasarkan ID. 
+}
 ?> 
 <!DOCTYPE html>
 <html lang="id">
@@ -472,6 +492,11 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 <?php endif; ?>
 
 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+      </form>
+
+      <?php if (isset($_GET["id"])): ?> 
+        <p><?= bersihkan($pesanEdit); ?></p> 
+      <?php endif; ?> 
 
         <article id="hasilKontak" class="submission-result" aria-live="polite"> 
   <h3>Data Kontak dari Basis Data</h3> 

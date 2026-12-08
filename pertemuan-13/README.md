@@ -115,3 +115,47 @@ Catatan: [Tidak ada]
  
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement 
+ 
+### 1. Kueri SELECT 
+ 
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key: 
+ 
+```sql 
+SELECT * FROM tbl_kontak_2622500023 WHERE id = ? 
+``` 
+ 
+### 2. Penggunaan MySQLi Prepared Statement 
+ - `mysqli_prepare()`: menyiapkan statement SELECT. 
+ - `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer). 
+ - `mysqli_stmt_execute()`: menjalankan statement. 
+ - `mysqli_stmt_get_result()`: mengambil hasil kueri. 
+ - `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif. 
+ - `mysqli_free_result()`: melepaskan hasil kueri. 
+ - `mysqli_stmt_close()`: menutup statement. 
+ 
+### 3. Penanganan Kondisi 
+ 
+| Kondisi                   | Pesan aplikasi                           | 
+| ------------------------- | ---------------------------------------- | 
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan.  | 
+| Eksekusi kueri gagal      | Kueri pengambilan data gagal dijalankan. | 
+| Hasil kueri gagal dibaca  | Hasil pengambilan data gagal dibaca.     | 
+| Record tidak ditemukan    | Data dengan ID tersebut tidak ditemukan. | 
+| Record ditemukan          | Data berhasil ditemukan.                 | 
+ 
+### 4. Hasil Pengujian 
+ 
+| ID yang Diuji | Kondisi Record        | Pesan Aktual                              | Hasil                 | 
+| ------------- | --------------------- | ----------------------------------------- | --------------------- | 
+| 2             | Record tersedia       | [Data berhasil ditemukan]                 | [Sesuai]              | 
+| 122           | Record tidak tersedia | [Data dengan ID tersebut tidak ditemukan] | [Sesuai]              | 
+ 
+### 5. Catatan Hasil Pengujian 
+[Pengujian berhasil dilakukan sesuai hasil yang diharapkan. Aplikasi berhasil mengambil dan menampilkan record berdasarkan ID yang dimasukkan. Jika ID tidak ditemukan dalam database, aplikasi juga berhasil menampilkan pesan bahwa data tersebut tidak ditemukan, begitupun sebaliknya.] 
+ 
+**Status pengujian:** [Berhasil] 
+ 
+**Catatan kendala:** 
+["Tidak ada".] 

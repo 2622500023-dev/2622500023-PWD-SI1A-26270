@@ -208,7 +208,7 @@ $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 $minatForm = $recordDitemukan 
     ? array_map("trim", explode(",", $dataEdit["minat"])) 
     : ($oldInput["minat"] ?? []); 
-    
+
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 
 $nim = "2622500023"; 
@@ -428,7 +428,7 @@ mysqli_stmt_close($stmtEdit);
               placeholder="Masukkan nama lengkap" 
               minlength="3" 
               maxlength="50"
-              value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+              value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
               required>
           </div> 
  
@@ -439,7 +439,7 @@ mysqli_stmt_close($stmtEdit);
                     id="email" 
                     name="email" 
                     placeholder="nama@email.com" 
-                    value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                    value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" /> 
                     required> 
           </div> 
  
@@ -451,7 +451,7 @@ mysqli_stmt_close($stmtEdit);
                     name="semester" 
                     min="1" 
                     max="14" 
-                    value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                    value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
                     required> 
           </div> 
 
@@ -461,7 +461,7 @@ mysqli_stmt_close($stmtEdit);
                     type="date" 
                     id="tanggal" 
                     name="tanggal" 
-                    value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                    value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" /> 
                     required> 
           </div>
 
@@ -499,12 +499,11 @@ mysqli_stmt_close($stmtEdit);
           <div class="form-group"> 
             <label for="pesan">Pesan</label><br> 
             <textarea class="input-form" 
-                      id="pesan" 
-                      name="pesan" 
+                      id="pesan" name="pesan" 
                       maxlength="300" 
                       placeholder="Tulis pesan Anda" 
-                      required
-                      ><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
+                      required><?= bersihkan($nilaiForm["pesan"] ?? "") ?> 
+            </textarea> 
           </div>
 
           <button type="submit">Kirim</button>

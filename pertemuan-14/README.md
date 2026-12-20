@@ -370,3 +370,23 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:** 
 
 ["Tidak ada".] 
+
+## G.1 Pemeriksaan Keberadaan Record 
+ - Berkas: `index.php` 
+ - Variabel kueri: `$sqlCek` 
+ - Tabel: `tbl_kontak_2622500023` 
+ - Kondisi pencarian: `WHERE id = ?` 
+ - Variabel statement: `$stmtCek` 
+ - Variabel hasil pemeriksaan: `$recordAda` 
+ - Parameter: `$idUpdate` 
+- Tipe parameter: `i` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Pemeriksaan keberadaan record sudah ditambahkan pada cabang aksi update di index.php. Kueri menggunakan SELECT id dengan placeholder ? untuk mencari data berdasarkan primary key. Parameter ID diikat menggunakan tipe integer (i). Hasil pemeriksaan disimpan dalam variabel $recordAda untuk mengetahui apakah record ditemukan.] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

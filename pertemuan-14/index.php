@@ -308,6 +308,8 @@ if ($stmtCek) {
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $errors = $_SESSION["form_errors"] ?? [];
 $oldInput = $_SESSION["old_input"] ?? [];
+// P14 
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // Menghapus pesan sementara setelah diambil.
 unset(
@@ -315,6 +317,8 @@ unset(
   $_SESSION["form_errors"],
   $_SESSION["old_input"]
 );
+// P14 
+unset($_SESSION["blokir_form"]);
 
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 

@@ -216,3 +216,15 @@ pada tahap berikutnya.
 **Catatan kendala:** 
  
 ["Tidak ada".] 
+
+## E.1 Pemeriksaan Metode Permintaan 
+ - Berkas: `index.php` 
+ - Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"` 
+ - Kondisi pemeriksaan: [Tetap tersedia] 
+- Posisi pemeriksaan: Sebelum pemrosesan data formulir. 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Pemeriksaan metode permintaan menggunakan $_SERVER["REQUEST_METHOD"] === "POST" sudah tersedia pada berkas index.php. Kondisi tersebut berada sebelum proses pengambilan dan pemrosesan data formulir, sehingga pemrosesan hanya dijalankan ketika formulir dikirim menggunakan metode POST. Kode yang sudah tersedia tetap dipertahankan tanpa penambahan kode baru.] 
+ 
+**Status:** [Selesai] 

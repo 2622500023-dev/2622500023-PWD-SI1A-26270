@@ -192,3 +192,27 @@ pada tahap berikutnya.
 **Catatan kendala:** 
  
 ["Tidak ada".] 
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit 
+ 
+**Hasil pemeriksaan formulir tambah:** 
+ - Tombol Kirim: [Ditampilkan] 
+ - Tombol Batal: [Ditampilkan] 
+ 
+**Hasil pemeriksaan formulir edit:** 
+ - Tombol Simpan Perubahan: [Ditampilkan] 
+ - Tautan Batal: [Ditampilkan] 
+ - Tujuan tautan Batal: [Sesuai] 
+ 
+**Hasil pemeriksaan record tidak ditemukan:** 
+ - Tombol pengiriman formulir: [Tidak ditampilkan] 
+ 
+**Catatan hasil pengujian:** 
+ 
+[Pemeriksaan berhasil dilakukan pada mode tambah dan mode edit. Pada mode tambah, tombol Kirim dan Batal ditampilkan seperti semestinya. Pada mode edit dengan record yang ditemukan, tombol Simpan Perubahan dan tautan Batal berhasil ditampilkan. Tautan Batal juga mengarahkan kembali ke bagian formulir Kontak. Sementara itu, apabila record tidak ditemukan, tombol pengiriman formulir tidak ditampilkan.] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

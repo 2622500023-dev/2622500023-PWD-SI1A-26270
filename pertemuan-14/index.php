@@ -188,26 +188,17 @@ if (is_array($minatInput)) {
   exit; 
 }
 
-// P12: Mengambil pesan sementara dari session setelah redirect. 
-$errors = $_SESSION["form_errors"] ?? []; 
-$statusValidasi = $_SESSION["status_validasi"] ?? ""; 
-$oldInput = $_SESSION["old_input"] ?? []; 
- 
-// Menghapus data sementara agar hanya ditampilkan satu kali. 
-unset($_SESSION["form_errors"]); 
-unset($_SESSION["status_validasi"]); 
-unset($_SESSION["old_input"]); 
+// P12: Mengambil pesan sementara dari session setelah redirect.
+$statusValidasi = $_SESSION["status_validasi"] ?? "";
+$errors = $_SESSION["form_errors"] ?? [];
+$oldInput = $_SESSION["old_input"] ?? [];
 
-// P13: Menentukan mode formulir dan status record. 
-$modeEdit = isset($_GET["id"]); 
-$recordDitemukan = ($dataEdit !== null); 
- 
-// Menentukan sumber nilai awal formulir. 
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput; 
-// Mengubah data minat dari database menjadi larik. 
-$minatForm = $recordDitemukan 
-    ? array_map("trim", explode(",", $dataEdit["minat"])) 
-    : ($oldInput["minat"] ?? []); 
+// Menghapus pesan sementara setelah diambil.
+unset(
+  $_SESSION["status_validasi"],
+  $_SESSION["form_errors"],
+  $_SESSION["old_input"]
+);
 
 // P6: PHP dasar dan pemrograman sisi peladen 
 // Bagian 1: Variabel dan konstanta 
@@ -252,48 +243,69 @@ switch ($programStudi) {
 // P7: Larik terindeks untuk menyimpan teknologi web yang dipelajari. 
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"]; 
 
-// P13: Menerima dan memvalidasi ID record melalui GET. 
-$pesanEdit = ""; 
-$dataEdit = null; 
- 
-if (isset($_GET["id"])) { 
-  // Memastikan parameter ID berupa teks. 
-  $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : ""; 
-} 
-// Memvalidasi ID sebagai bilangan bulat positif. 
-$idValid = filter_var( 
-  $idInput, 
-  FILTER_VALIDATE_INT, 
-  ["options" => ["min_range" => 1]] 
-); 
-if ($idValid === false) { 
-  $pesanEdit = "ID data tidak valid."; 
-} else { 
-  // P13: Mengambil satu record berdasarkan ID. 
-  $sqlEdit = "SELECT * FROM tbl_kontak_2622500023 WHERE id = ?";
-  $stmtEdit = mysqli_prepare($koneksi, $sqlEdit); 
-  if (!$stmtEdit) { 
-  $pesanEdit = "Kueri pengambilan data gagal disiapkan."; 
-} else { 
-  mysqli_stmt_bind_param($stmtEdit, "i", $idValid); 
-  if (!mysqli_stmt_execute($stmtEdit)) { 
-  $pesanEdit = "Kueri pengambilan data gagal dijalankan."; 
-} else { 
-  $hasilEdit = mysqli_stmt_get_result($stmtEdit); 
-  if ($hasilEdit === false) { 
-$pesanEdit = "Hasil pengambilan data gagal dibaca."; 
-} else { 
-$dataEdit = mysqli_fetch_assoc($hasilEdit); 
-if ($dataEdit === null) { 
-$pesanEdit = "Data dengan ID tersebut tidak ditemukan."; 
-} else { 
-$pesanEdit = "Data berhasil ditemukan."; 
-} 
-mysqli_free_result($hasilEdit); 
+// P13: Menerima dan memvalidasi ID record melalui GET.
+$pesanEdit = "";
+$dataEdit = null;
+$idInput = "";
+
+if (isset($_GET["id"])) {
+  // Memastikan parameter ID berupa teks.
+  $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+
+  // Memvalidasi ID sebagai bilangan bulat positif.
+  $idValid = filter_var(
+    $idInput,
+    FILTER_VALIDATE_INT,
+    ["options" => ["min_range" => 1]]
+  );
+
+  if ($idValid === false) {
+    $pesanEdit = "ID data tidak valid.";
+  } else {
+    // P13: Mengambil satu record berdasarkan ID.
+    $sqlEdit = "SELECT * FROM tbl_kontak_2622500023 WHERE id = ?";
+    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+    if (!$stmtEdit) {
+      $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+    } else {
+      mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+      if (!mysqli_stmt_execute($stmtEdit)) {
+        $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+      } else {
+        $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+        if ($hasilEdit === false) {
+          $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+        } else {
+          $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+          if ($dataEdit === null) {
+            $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+          } else {
+            $pesanEdit = "Data berhasil ditemukan.";
+          }
+
+          mysqli_free_result($hasilEdit);
+        }
+      }
+
+      mysqli_stmt_close($stmtEdit);
+    }
+  }
 }
-} 
-mysqli_stmt_close($stmtEdit);
-} 
+
+// Menentukan mode formulir.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+$minatForm = $nilaiForm["minat"] ?? [];
+
+if (is_string($minatForm)) {
+  $minatForm = array_map("trim", explode(",", $minatForm));
 }
 ?> 
 <!DOCTYPE html>
@@ -420,12 +432,12 @@ mysqli_stmt_close($stmtEdit);
         <form id="contactForm" class="js-contact-form" <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" 
           <?= !$modeEdit ? 'data-validation="contact"' : '' ?> 
           action="index.php" method="post" novalidate>
-           <?php if ($modeEdit && $recordDitemukan): ?> 
-    <input type="hidden" name="aksi" value="update" /> 
-    <input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" /> 
-  <?php elseif (!$modeEdit): ?> 
-    <input type="hidden" name="aksi" value="tambah" /> 
-  <?php endif; ?> 
+          <?php if ($modeEdit && $recordDitemukan): ?> 
+            <input type="hidden" name="aksi" value="update" /> 
+            <input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" /> 
+            <?php elseif (!$modeEdit): ?> 
+            <input type="hidden" name="aksi" value="tambah" /> 
+          <?php endif; ?> 
           <div class="form-group"> 
             <label for="nama">Nama Lengkap</label><br> 
             <input 
@@ -476,7 +488,7 @@ mysqli_stmt_close($stmtEdit);
           <div class="form-group"> 
             <p>Jenis Pesan</p> 
             <input type="radio" id="pertanyaan" name="jenis_pesan" 
-                    value="pertanyaan" required> 
+                    value="pertanyaan"
               <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
             <label for="pertanyaan">Pertanyaan</label> 
             <input type="radio" id="saran" name="jenis_pesan" 
@@ -513,15 +525,13 @@ mysqli_stmt_close($stmtEdit);
                       required><?= bersihkan($nilaiForm["pesan"] ?? "") ?> 
             </textarea> 
           </div>
-        <?php if ($modeEdit): ?>
-          <p> 
-            Formulir edit sedang dalam tahap penyajian data. 
-            Penyimpanan perubahan akan diterapkan pada P14. 
-          </p> 
-        <?php else: ?> 
-          <button type="submit">Kirim</button>
-          <button type="reset">Batal</button>
-        <?php endif; ?> 
+        <?php if ($modeEdit && $recordDitemukan): ?> 
+<button type="submit">Simpan Perubahan</button> 
+<a href="index.php#contact">Batal</a> 
+<?php elseif (!$modeEdit): ?> 
+<button type="submit">Kirim</button> 
+<button type="reset">Batal</button> 
+<?php endif; ?> 
 
 <?php if ($statusValidasi !== ""): ?>
   <p class="form-feedback-success">

@@ -87,6 +87,7 @@ if (is_array($minatInput)) {
     } 
   } 
 }
+$minatValid = array_values(array_unique($minatValid));
 
     // Validasi nama.
     if (strlen($nama) < 3 || strlen($nama) > 50) {
@@ -474,8 +475,9 @@ if (is_string($minatForm)) {
               placeholder="Masukkan nama lengkap" 
               minlength="3" 
               maxlength="50"
-              value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
-              required>
+              value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>"
+              required
+              />
           </div> 
  
           <div class="form-group"> 
@@ -485,8 +487,9 @@ if (is_string($minatForm)) {
                     id="email" 
                     name="email" 
                     placeholder="nama@email.com" 
-                    value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" /> 
-                    required> 
+                    value="<?= bersihkan($nilaiForm["email"] ?? "") ?>"
+                    required
+                    />
           </div> 
  
           <div class="form-group"> 
@@ -497,8 +500,9 @@ if (is_string($minatForm)) {
                     name="semester" 
                     min="1" 
                     max="14" 
-                    value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
-                    required> 
+                    value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" 
+                    required
+                    />
           </div> 
 
           <div class="form-group"> 
@@ -507,8 +511,9 @@ if (is_string($minatForm)) {
                     type="date" 
                     id="tanggal" 
                     name="tanggal" 
-                    value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" /> 
-                    required> 
+                    value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" 
+                    required
+                    />
           </div>
 
           <div class="form-group"> 
@@ -516,10 +521,12 @@ if (is_string($minatForm)) {
             <input type="radio" id="pertanyaan" name="jenis_pesan" 
                     value="pertanyaan"
               <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
+              />
             <label for="pertanyaan">Pertanyaan</label> 
             <input type="radio" id="saran" name="jenis_pesan" 
                     value="saran"> 
               <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> 
+              />
             <label for="saran">Saran</label> 
           </div>
 
@@ -527,9 +534,11 @@ if (is_string($minatForm)) {
             <p>Topik yang Diminati</p> 
             <input type="checkbox" id="minat-html" name="minat[]" value="HTML"> 
             <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?> 
+            />
             <label for="minat-html">HTML</label> 
             <input type="checkbox" id="minat-css" name="minat[]" value="CSS"> 
             <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?>
+            />
             <label for="minat-css">CSS</label> 
           </div>
 

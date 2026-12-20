@@ -281,3 +281,22 @@ pada tahap berikutnya.
 **Catatan kendala:** 
  
 ["Tidak ada".] 
+
+## F.1 Pengambilan Data Masukan Formulir 
+ - Berkas: `index.php` 
+ - Sumber data: `$_POST` 
+ - Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan. 
+ - Data checkbox: `minat` 
+ - Pemeriksaan tipe data: `is_string()` dan `is_array()` 
+ - Pembatasan pilihan checkbox: `HTML` dan `CSS` 
+ - Penghapusan pilihan ganda: `array_unique()` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Pengambilan data formulir pada index.php sudah menggunakan sumber $_POST. Seluruh data teks, yaitu nama, email, semester, tanggal, jenis pesan, program studi, dan pesan, diperiksa menggunakan is_string() serta trim(). Data checkbox minat diperiksa menggunakan is_array() dan dibatasi hanya pada pilihan HTML dan CSS. Pilihan ganda juga dihapus menggunakan array_unique().] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

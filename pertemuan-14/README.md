@@ -463,3 +463,18 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:** 
 
 ["Tidak ada".] 
+
+## H.1 Memahami Pola PRG 
+- Metode pengiriman formulir: POST 
+- Metode setelah redirect: GET 
+- Fungsi redirect: `header()` 
+- Penghentian pemrosesan: `exit` 
+- Penyimpanan pesan sementara: Session 
+
+**Hasil pemeriksaan aktual:** 
+
+[Pola Post-Redirect-Get (PRG) sudah diterapkan pada index.php. Formulir menggunakan metode POST untuk mengirim data, kemudian aplikasi melakukan redirect menggunakan header() dan menghentikan pemrosesan dengan exit. Dengan pola ini, pemuatan ulang halaman tidak langsung mengirim ulang permintaan POST.] 
+
+**Status:** 
+
+[Selesai] 

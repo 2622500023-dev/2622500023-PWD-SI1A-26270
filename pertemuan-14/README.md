@@ -496,3 +496,18 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:** 
  
 ["Tidak ada".] 
+
+## H.3 Pemertahanan Konteks Edit 
+Hasil pemeriksaan kode:** 
+- Kondisi kegagalan UPDATE: [Sesuai] 
+- Primary key disertakan pada tujuan redirect ketika gagal: [Ya] 
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact` 
+- Tujuan redirect ketika berhasil: `index.php#contact` 
+
+**Catatan hasil pemeriksaan:** 
+
+[Mekanisme redirect sudah mempertahankan konteks edit ketika proses UPDATE gagal dengan menyertakan ID record yang sama pada URL. Jika UPDATE berhasil, pengguna diarahkan ke halaman utama pada bagian Kontak tanpa menyertakan parameter ID.] 
+
+**Status:** 
+
+[Selesai] 

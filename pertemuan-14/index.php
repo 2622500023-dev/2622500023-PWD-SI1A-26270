@@ -182,7 +182,7 @@ if (!$recordAda) {
   $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = 
 ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
 } 
-
+  $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate); 
 if ($stmtCek) { 
   mysqli_stmt_bind_param($stmtCek, "i", $idUpdate); 
  

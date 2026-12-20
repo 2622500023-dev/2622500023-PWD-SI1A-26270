@@ -402,3 +402,15 @@ pesan, minat, program studi, dan pesan.
 [Kueri UPDATE sudah disusun pada cabang aksi update di dalam index.php. Kueri digunakan untuk memperbarui delapan atribut data kontak, yaitu nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan. Pemilihan record menggunakan kondisi WHERE id = ? berdasarkan primary key. Sebelum kueri disusun, pilihan minat digabungkan menggunakan implode(", ", $minatValid).] 
  
 **Status:** [Selesai] 
+
+## G.3 Persiapan Kueri UPDATE 
+ - Fungsi: `mysqli_prepare()` 
+ - Koneksi: `$koneksi` 
+ - Kueri: `$sqlUpdate` 
+ - Variabel statement: `$stmtUpdate` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Persiapan kueri UPDATE sudah ditambahkan pada index.php menggunakan fungsi mysqli_prepare(). Fungsi tersebut menggunakan koneksi $koneksi dan kueri $sqlUpdate. Hasil persiapan statement disimpan ke dalam variabel $stmtUpdate untuk digunakan pada proses pengikatan parameter.] 
+ 
+**Status:** [Selesai] 

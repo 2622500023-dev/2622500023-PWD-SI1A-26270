@@ -228,3 +228,20 @@ pada tahap berikutnya.
 [Pemeriksaan metode permintaan menggunakan $_SERVER["REQUEST_METHOD"] === "POST" sudah tersedia pada berkas index.php. Kondisi tersebut berada sebelum proses pengambilan dan pemrosesan data formulir, sehingga pemrosesan hanya dijalankan ketika formulir dikirim menggunakan metode POST. Kode yang sudah tersedia tetap dipertahankan tanpa penambahan kode baru.] 
  
 **Status:** [Selesai] 
+
+## E.2 Pemeriksaan Aksi Formulir 
+ - Berkas: `index.php` 
+ - Variabel aksi: `$aksiForm` 
+ - Nilai yang diizinkan: `tambah` dan `update` 
+ - Pemeriksaan menggunakan: `in_array()` 
+ - Penanganan aksi tidak valid: Session, redirect, dan `exit`. 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Kode pemeriksaan aksi formulir telah ditambahkan di dalam blok POST, sebelum proses pengambilan data formulir. Variabel $aksiForm digunakan untuk membaca nilai aksi yang dikirim melalui $_POST. Pemeriksaan menggunakan in_array() memastikan bahwa hanya aksi tambah dan update yang diizinkan. Jika aksi tidak sesuai, aplikasi menyimpan pesan kesalahan ke session, melakukan redirect ke index.php#contact, dan menghentikan pemrosesan menggunakan exit. Nilai aksi tersebut juga telah disesuaikan dengan hidden input pada formulir tambah dan edit.] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

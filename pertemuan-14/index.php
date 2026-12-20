@@ -539,7 +539,17 @@ if (is_string($minatForm)) {
 
       <section id="contact">
         <h2>Kontak</h2>
-        
+        <?php if (count($errors) > 0): ?> 
+<ul class="form-feedback-error"> 
+<?php foreach ($errors as $error): ?> 
+<li><?= bersihkan($error); ?></li> 
+<?php endforeach; ?> 
+</ul> 
+<?php elseif ($statusValidasi !== ""): ?> 
+<p class="form-feedback-success"> 
+<?= bersihkan($statusValidasi); ?> 
+</p> 
+<?php endif; ?> 
         <p>
           Kunjungi 
             <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.

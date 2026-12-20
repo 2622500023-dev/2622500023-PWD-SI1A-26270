@@ -414,3 +414,16 @@ pesan, minat, program studi, dan pesan.
 [Persiapan kueri UPDATE sudah ditambahkan pada index.php menggunakan fungsi mysqli_prepare(). Fungsi tersebut menggunakan koneksi $koneksi dan kueri $sqlUpdate. Hasil persiapan statement disimpan ke dalam variabel $stmtUpdate untuk digunakan pada proses pengikatan parameter.] 
  
 **Status:** [Selesai] 
+
+## G.4 Pengikatan Parameter UPDATE 
+ - Fungsi: `mysqli_stmt_bind_param()` 
+ - Statement: `$stmtUpdate` 
+ - String tipe: `ssisssssi` 
+ - Jumlah parameter: 9 
+ - Primary key: `$idUpdate` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Pengikatan parameter UPDATE sudah ditambahkan menggunakan fungsi mysqli_stmt_bind_param(). Seluruh sembilan parameter telah disesuaikan dengan urutan placeholder pada kueri UPDATE. String tipe ssisssssi digunakan untuk membedakan data bertipe string dan integer, dengan $idUpdate sebagai primary key.] 
+ 
+**Status:** [Selesai] 

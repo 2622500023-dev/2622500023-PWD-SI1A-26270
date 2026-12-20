@@ -441,3 +441,25 @@ pesan, minat, program studi, dan pesan.
 [Eksekusi kueri UPDATE sudah ditambahkan menggunakan fungsi mysqli_stmt_execute() setelah proses pengikatan parameter. Jika eksekusi berhasil, aplikasi menyimpan pesan keberhasilan ke session dan menghapus pesan kesalahan serta nilai masukan sebelumnya. Jika gagal, aplikasi menyimpan pesan kesalahan dan mempertahankan nilai masukan. Statement ditutup menggunakan mysqli_stmt_close().] 
  
 **Status:** [Selesai] 
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE 
+**Hasil pemeriksaan kode:** 
+-  Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani] 
+- Kueri UPDATE gagal disiapkan: [Ditangani] 
+- Eksekusi UPDATE gagal: [Ditangani] 
+- Eksekusi UPDATE berhasil: [Ditangani] 
+- Nilai masukan dipertahankan ketika gagal: [Ya] 
+- Statement ditutup: [Ya] 
+- Kode CREATE P13 tetap dipertahankan: [Ya] 
+
+**Catatan hasil pemeriksaan:** 
+
+[Penanganan kegagalan proses UPDATE sudah ditambahkan pada index.php. Jika persiapan statement gagal, aplikasi menyimpan pesan kesalahan ke dalam $_SESSION["form_errors"] dan mempertahankan nilai masukan sebelumnya melalui $_SESSION["old_input"]. Penanganan keberhasilan dan kegagalan eksekusi juga sudah tersedia. Statement ditutup menggunakan mysqli_stmt_close() setelah proses eksekusi.] 
+
+**Status:** 
+
+[Selesai] 
+
+**Catatan kendala:** 
+
+["Tidak ada".] 

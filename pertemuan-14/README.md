@@ -390,3 +390,15 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:** 
  
 ["Tidak ada".] 
+
+## G.2 Penyusunan Kueri UPDATE 
+ - Nama tabel: `tbl_kontak_nim` 
+ - Variabel kueri: `$sqlUpdate` 
+ - Jumlah atribut yang diperbarui: 8 
+ - Kondisi record: `WHERE id = ?` 
+ - Penggabungan pilihan minat: `implode(", ", $minatValid)` 
+ **Hasil pemeriksaan aktual:** 
+ 
+[Kueri UPDATE sudah disusun pada cabang aksi update di dalam index.php. Kueri digunakan untuk memperbarui delapan atribut data kontak, yaitu nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan. Pemilihan record menggunakan kondisi WHERE id = ? berdasarkan primary key. Sebelum kueri disusun, pilihan minat digabungkan menggunakan implode(", ", $minatValid).] 
+ 
+**Status:** [Selesai] 

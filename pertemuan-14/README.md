@@ -156,3 +156,19 @@ pengembangan P14.
 [Struktur formulir pada mode tambah dan mode edit telah sesuai dengan ketentuan modul. Formulir menggunakan metode POST dengan tujuan pengiriman ke index.php. Pada mode edit, data lama berhasil ditampilkan dan pengiriman formulir masih dicegah. Sementara itu, pada mode tambah, tombol Kirim dan Batal tetap tersedia.]
  
 **Status pemeriksaan:** [Selesai] 
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit 
+
+ - Berkas: `index.php` 
+ - Lokasi perubahan: Elemen pembuka `#contactForm` 
+ - Metode pengiriman: `POST` 
+ - Atribut `onsubmit="return false;"`: [Sudah dihapus] 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Atribut onsubmit="return false;" telah dihapus dari elemen formulir #contactForm. Formulir edit sekarang sudah dapat dikirim menggunakan metode POST ke index.php. Struktur kelas formulir dan atribut data-validation pada mode tambah tetap dipertahankan. Namun, proses UPDATE belum dapat dilakukan karena informasi aksi dan primary key belum ditambahkan.] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan 
+pada tahap berikutnya. 

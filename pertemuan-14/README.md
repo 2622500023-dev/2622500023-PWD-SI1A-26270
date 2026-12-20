@@ -300,3 +300,19 @@ pada tahap berikutnya.
 **Catatan kendala:** 
  
 ["Tidak ada".] 
+
+## F.2 Normalisasi Data Masukan 
+ - Normalisasi teks: `trim()` 
+ - Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS` 
+ - Penghapusan duplikasi: `array_unique()` 
+ - Penyusunan ulang indeks: `array_values()` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Normalisasi data masukan sudah diterapkan pada index.php. Data teks menggunakan trim() untuk menghapus spasi di awal dan akhir. Pilihan checkbox dibatasi menggunakan in_array() agar hanya menerima HTML dan CSS. Selanjutnya, array_unique() digunakan untuk menghapus pilihan ganda dan array_values() untuk menyusun ulang indeks array.] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

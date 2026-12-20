@@ -20,7 +20,23 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 // P12/P14: Memproses formulir tambah dan edit.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
+ if (count($errors) > 0) { 
+    … 
+  } elseif ($aksiForm === "update") { 
+    … 
+  } else { 
+    … 
+  } 
+  // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal. 
+  $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0); 
+ 
+  $tujuan = $updateGagal 
+    ? "index.php?id=" . $idUpdate . "#contact" 
+    : "index.php#contact"; 
+ 
+  header("Location: " . $tujuan); 
+  exit; 
+} 
 // P14 
 $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : ""; 
 $idUpdate = null; 

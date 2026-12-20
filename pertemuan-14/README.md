@@ -478,3 +478,21 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 [Selesai] 
+
+## H.2 Penentuan Tujuan Redirect 
+ - Variabel pemeriksaan: `$updateGagal` 
+ - Kondisi: Aksi `update` dan terdapat pesan kesalahan. 
+ - Tujuan ketika UPDATE gagal: `index.php?id={id}#contact` 
+ - Tujuan ketika UPDATE berhasil: `index.php#contact` 
+ - Fungsi redirect: `header()` 
+ - Penghentian pemrosesan: `exit` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Mekanisme redirect dikembangkan untuk membedakan hasil proses UPDATE. Jika UPDATE gagal, aplikasi mengarahkan kembali ke formulir edit dengan menyertakan ID record yang sama. Jika UPDATE berhasil, aplikasi mengarahkan pengguna ke halaman utama pada bagian Kontak. Pengalihan halaman dilakukan menggunakan header() dan diikuti exit.] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

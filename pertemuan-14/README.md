@@ -427,3 +427,17 @@ pesan, minat, program studi, dan pesan.
 [Pengikatan parameter UPDATE sudah ditambahkan menggunakan fungsi mysqli_stmt_bind_param(). Seluruh sembilan parameter telah disesuaikan dengan urutan placeholder pada kueri UPDATE. String tipe ssisssssi digunakan untuk membedakan data bertipe string dan integer, dengan $idUpdate sebagai primary key.] 
  
 **Status:** [Selesai] 
+
+## G.5 Eksekusi Kueri UPDATE 
+ - Fungsi eksekusi: `mysqli_stmt_execute()` 
+ - Statement: `$stmtUpdate` 
+ - Pesan keberhasilan: `$_SESSION["status_validasi"]` 
+ - Pesan kegagalan: `$_SESSION["form_errors"]` 
+ - Pemertahanan nilai masukan: `$_SESSION["old_input"]` 
+ - Penutupan statement: `mysqli_stmt_close()` 
+ 
+**Hasil pemeriksaan aktual:** 
+ 
+[Eksekusi kueri UPDATE sudah ditambahkan menggunakan fungsi mysqli_stmt_execute() setelah proses pengikatan parameter. Jika eksekusi berhasil, aplikasi menyimpan pesan keberhasilan ke session dan menghapus pesan kesalahan serta nilai masukan sebelumnya. Jika gagal, aplikasi menyimpan pesan kesalahan dan mempertahankan nilai masukan. Statement ditutup menggunakan mysqli_stmt_close().] 
+ 
+**Status:** [Selesai] 

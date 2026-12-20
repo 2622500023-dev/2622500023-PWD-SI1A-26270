@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 19, 2026 at 01:33 AM
+-- Generation Time: Dec 20, 2026 at 02:25 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -48,7 +48,10 @@ INSERT INTO `tbl_kontak_2622500023` (`id`, `nama`, `email`, `semester`, `tanggal
 (2, 'Nadiyah Salma', '2622500007@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'keren si hobby codingan'),
 (3, 'Arini Susilawati ', '2622500002@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'mantap si hobby mtk dan desain'),
 (4, 'Elisa Putri', '2622500029@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'cakep si feminim girl'),
-(5, 'Seonghyeon', 'seonghyeon@gmail.com', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'ini gantengnya aku hhuy');
+(5, 'Seonghyeon', 'seonghyeon@gmail.com', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'ini gantengnya aku hhuy'),
+(6, 'Saqila bahari', 'saqilabaharisi@gmail.com', 1, '2026-12-01', 'saran', 'HTML, CSS', 'TI', 'yaygajabmbzmays'),
+(7, 'keonho ahn', 'keonhocortis@gmail.com', 4, '2026-12-01', 'saran', 'HTML, CSS', 'TI', 'jbyuagsdbcshbck'),
+(8, 'keonho ahn', 'keonhoahn@gmail.com', 4, '2026-12-01', 'pertanyaan', 'HTML', 'TI', 'apa aja deh');
 
 --
 -- Indexes for dumped tables
@@ -68,7 +71,7 @@ ALTER TABLE `tbl_kontak_2622500023`
 -- AUTO_INCREMENT for table `tbl_kontak_2622500023`
 --
 ALTER TABLE `tbl_kontak_2622500023`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

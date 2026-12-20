@@ -52,3 +52,42 @@ P14.
 **Catatan kendala:** 
  
 ["Tidak ada".] 
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan 
+ 
+**Lokasi direktori proyek:** 
+ 
+`C:/laragon/www/2622500023-PWD-SI1A-26270-1/pertemuan-14/` 
+ 
+**Hasil pemeriksaan struktur direktori:** 
+ - `index.php`: [Tersedia] 
+ - `fungsi.php`: [Tersedia] 
+ - `koneksi.php`: [Tersedia] 
+ - `script.js`: [Tersedia] 
+ - `style.css`: [Tersedia] 
+ - `README.md`: [Tersedia] 
+ - `database p13.sql`: [Tersedia] 
+ - Direktori `img/` dan berkas `foto-profil.jpg`: [Tersedia] 
+ 
+**Hasil pemeriksaan layanan:** 
+ - Apache: [Berjalan] 
+ - MySQL: [Berjalan] 
+ 
+**Alamat aplikasi P14:** 
+ 
+`http://localhost/2622500023-PWD-SI1A-26270-1/pertemuan-14/` 
+ 
+**Hasil pengujian aplikasi:** 
+ - Halaman utama: [Dapat diakses] 
+ - Tampilan profil dan navigasi: [Sesuai] 
+ - Penyajian data kontak: [Data berhasil ditampilkan] 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+[Struktur direktori P14 beserta berkas pendukung tersedia sesuai ketentuan. Layanan Apache dan MySQL berjalan dengan baik. Aplikasi berhasil diakses melalui localhost, tampilan profil dan navigasi sesuai, serta data kontak berhasil ditampilkan.] 
+ 
+**Status pemeriksaan:** [Berhasil] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

@@ -261,3 +261,23 @@ pada tahap berikutnya.
 [Validasi primary key sudah ditambahkan setelah pemeriksaan aksi formulir dan sebelum proses pengambilan data. ID diambil dari $_POST["id"] dan diperiksa menggunakan FILTER_VALIDATE_INT dengan batas minimum 1. Validasi hanya dijalankan pada aksi update. Jika ID tidak valid, aplikasi menampilkan pesan kesalahan melalui session, melakukan redirect, dan menghentikan pemrosesan.] 
  
 **Status:** [Selesai] 
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid 
+ 
+**Hasil pemeriksaan kode:** 
+ - Aksi formulir tidak valid: [Ditangani] 
+ - Primary key tidak valid: [Ditangani] 
+ - Pesan kesalahan disimpan melalui session: [Ya] 
+ - Redirect dilakukan: [Ya] 
+ - Pemrosesan dihentikan menggunakan `exit`: [Ya] 
+ - Urutan pemeriksaan: [Sesuai] 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+[Pemeriksaan berhasil dilakukan pada blok POST. Penanganan aksi formulir dan primary key yang tidak valid sudah tersedia. Keduanya menyimpan pesan kesalahan melalui session, melakukan redirect, dan menghentikan pemrosesan menggunakan exit sebelum data formulir diproses.] 
+ 
+**Status:** [Selesai] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

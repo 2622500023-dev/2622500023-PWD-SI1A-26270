@@ -17,7 +17,7 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris; 
 } 
 
-// P12: Mengambil dan memvalidasi data formulir. 
+// P12/P14: Memproses formulir tambah dan edit.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 

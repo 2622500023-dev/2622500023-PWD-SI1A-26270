@@ -569,3 +569,23 @@ Variabel pesan kesalahan: `$errors`
 **Catatan kendala:** 
 
 ["Tidak ada".] 
+
+## I.2 Pengambilan Nilai Masukan dari Session 
+
+**Hasil pemeriksaan kode:** 
+- Pengambilan `$oldInput`: [Sesuai] 
+- Deklarasi `$hasOldInput`: [Sesuai] 
+- Penghapusan `$_SESSION["old_input"]`: [Sesuai] 
+- Urutan penempatan kode: [Sesuai] 
+
+**Catatan hasil pemeriksaan:** 
+
+[Variabel `$hasOldInput = isset($_SESSION["old_input"]);` ditambahkan tepat setelah pengambilan `$oldInput` dan sebelum `unset()`, serta berada sebelum penentuan sumber nilai formulir.] 
+
+**Status pemeriksaan:** 
+
+[Sesuai] 
+
+**Catatan kendala:** 
+
+["Tidak ada".] 

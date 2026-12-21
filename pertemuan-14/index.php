@@ -306,12 +306,12 @@ $tujuan = $updateGagal
 
 header("Location: " . $tujuan);
 exit;
-}
 
 // P12: Mengambil pesan sementara dari session setelah redirect.
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $errors = $_SESSION["form_errors"] ?? [];
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]); // P14
 // P14 
 $blokirForm = $_SESSION["blokir_form"] ?? false;
 

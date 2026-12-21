@@ -676,3 +676,24 @@ Variabel pesan kesalahan: `$errors`
 
 **Status:** 
 [Selesai] 
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record 
+
+**Hasil pemeriksaan record ditemukan:** 
+- Data awal formulir: [Ditampilkan] 
+- Tombol Simpan Perubahan: [Ditampilkan] 
+- Tautan Batal: [Ditampilkan] 
+
+**Hasil pemeriksaan record tidak ditemukan:** 
+- Pesan data tidak ditemukan: [Ditampilkan] 
+- Tombol pengiriman formulir: [Tidak ditampilkan] 
+
+**Hasil pemeriksaan mode tambah:** 
+- Tombol Kirim: [Ditampilkan] 
+- Tombol Batal: [Ditampilkan] 
+
+**Catatan hasil pengujian:** 
+[Pada record yang ditemukan, formulir edit menampilkan data awal beserta tombol Simpan Perubahan dan tautan Batal yang mengarah ke index.php#contact. Pada ID yang tidak memiliki record, pesan data tidak ditemukan ditampilkan dan tombol pengiriman tidak tersedia. Pada mode tambah, tombol Kirim dan Batal tetap ditampilkan. Tidak ada perubahan kode pada tahap ini.] 
+
+**Status:** 
+[Selesai] 

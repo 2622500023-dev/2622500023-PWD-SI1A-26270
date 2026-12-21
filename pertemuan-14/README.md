@@ -697,3 +697,16 @@ Variabel pesan kesalahan: `$errors`
 
 **Status:** 
 [Selesai] 
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+
+- Kondisi penampilan: `if (!$blokirForm)` 
+- Pengujian kondisi normal: Formulir ditampilkan 
+- Pengujian sementara `$blokirForm = true`: [Formulir disembunyikan] 
+- Setelah perintah sementara dihapus: [Formulir ditampilkan] 
+- Perintah pengujian sementara: Sudah dihapus 
+
+**Catatan hasil pengujian:** 
+[Kondisi `<?php if (!$blokirForm): ?>` ditambahkan sebelum elemen pembuka form dan `<?php endif; ?>` setelah `</form>`. Pada kondisi normal formulir ditampilkan. Ketika `$blokirForm` diset true secara sementara, formulir tidak ditampilkan. Setelah perintah sementara dihapus, formulir kembali ditampilkan.] 
+
+**Status:** [Selesai] 

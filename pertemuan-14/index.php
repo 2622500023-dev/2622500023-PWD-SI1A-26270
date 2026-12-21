@@ -569,6 +569,7 @@ $minatForm = ($recordDitemukan && !$hasOldInput)
             <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub saya</a>.
         </p>
         
+        <?php if (!$blokirForm): ?> 
         <form id="contactForm"
           class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
           <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
@@ -698,6 +699,7 @@ $minatForm = ($recordDitemukan && !$hasOldInput)
 
 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
       </form>
+      <?php endif; ?> 
 
       <?php if (isset($_GET["id"])): ?> 
         <p><?= bersihkan($pesanEdit); ?></p> 

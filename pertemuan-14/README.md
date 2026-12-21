@@ -607,3 +607,29 @@ Variabel pesan kesalahan: `$errors`
 **Catatan kendala:** 
 
 ["Tidak ada".] 
+
+## I.4 Pengujian Pemertahanan Nilai Formulir 
+**Data record yang diuji:** 
+- ID record: [2] 
+- Nama: [Nadiyah Salma] 
+
+**Hasil pengujian:** 
+| Elemen formulir      | Hasil tampilan        | 
+| -------------------- | --------------------- | 
+| Nama                 | [Sesuai]              | 
+| Email                | [Sesuai]              | 
+| Semester             | [Sesuai]              | 
+| Tanggal              | [Sesuai]              | 
+| Radio jenis pesan    | [Sesuai]              | 
+| Checkbox minat       | [Sesuai]              | 
+| Select program studi | [Sesuai]              | 
+| Pesan                | [Sesuai]              |
+
+**Catatan hasil pengujian:** 
+[Record dibuka melalui tautan Edit dan seluruh elemen formulir menampilkan data awal sesuai record. Pengujian dilakukan dengan mengubah beberapa isian dan mengisi semester dengan 0, lalu menekan tombol Simpan Perubahan. Validasi sisi peladen menolak data dan menampilkan pesan kesalahan "Semester harus berupa angka 1 sampai 14.". Setelah peramban diarahkan kembali ke formulir edit, seluruh nilai masukan yang dikirim sebelumnya berhasil ditampilkan kembali, termasuk pilihan radio, checkbox, dan select. Data pada daftar kontak tidak berubah.]
+
+**Status pengujian:** 
+[Berhasil] 
+
+**Catatan kendala:** 
+["Tidak ada".] 

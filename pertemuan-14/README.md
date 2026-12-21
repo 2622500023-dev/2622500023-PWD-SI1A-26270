@@ -549,3 +549,23 @@ Variabel pesan kesalahan: `$errors`
 **Catatan kendala:**
 
 ["Tidak ada".] 
+
+## I.1 Penyimpanan Nilai Masukan ke Session 
+
+**Hasil pemeriksaan kode:** 
+- Validasi gagal: [Tersedia] 
+- Record tidak ditemukan: [Tersedia] 
+- Kueri UPDATE gagal disiapkan: [Tersedia] 
+- Eksekusi UPDATE gagal: [Tersedia] 
+
+**Catatan hasil pemeriksaan:** 
+
+[Pada index.php, `$_SESSION["old_input"] = $oldInput;` sudah tersimpan pada keempat kondisi gagal (validasi gagal, record tidak ditemukan, persiapan statement UPDATE gagal, eksekusi UPDATE gagal). Tidak ada penyimpanan berulang di luar kondisi kegagalan. Tidak ada perubahan kode pada tahap ini.] 
+
+**Status pemeriksaan:** 
+
+[Sesuai] 
+
+**Catatan kendala:** 
+
+["Tidak ada".] 

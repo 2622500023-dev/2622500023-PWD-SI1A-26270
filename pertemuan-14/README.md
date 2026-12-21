@@ -633,3 +633,25 @@ Variabel pesan kesalahan: `$errors`
 
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan 
+
+**Hasil pengujian primary key tidak valid:** 
+- ID yang diuji: [abc] 
+- Pesan kesalahan: [Ditampilkan] 
+- Formulir: [Diblokir] 
+
+**Hasil pengujian record tidak ditemukan:** 
+- ID yang diuji: [99] 
+- Pesan kesalahan: [Ditampilkan] 
+- Formulir edit: [Ditampilkan] 
+- Tombol Simpan Perubahan: [Tidak ditampilkan] 
+
+**Catatan hasil pengujian:** 
+[Pada ID tidak valid, aplikasi menampilkan pesan kesalahan dan menyimpan blokir_form pada session. Pada ID positif yang tidak memiliki record, aplikasi menampilkan pesan bahwa data tidak ditemukan dan tidak menyediakan tombol Simpan Perubahan.] 
+
+**Status pengujian:** 
+[Berhasil] 
+
+**Catatan kendala:** 
+["Tidak ada".] 

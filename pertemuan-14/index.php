@@ -29,10 +29,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   // P14: Memvalidasi aksi formulir.
   if (!in_array($aksiForm, ["tambah", "update"], true)) {
-    $_SESSION["form_errors"] = ["Aksi formulir tidak valid."];
-    header("Location: index.php#contact");
-    exit;
-  }
+  $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+  $_SESSION["blokir_form"] = true;
+  header("Location: index.php#contact");
+  exit;
+}
 
   // P14: Memvalidasi ID untuk proses UPDATE.
   $idUpdate = null;
@@ -49,8 +50,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     );
 
     if ($idUpdate === false) {
-      $_SESSION["form_errors"] = ["ID data tidak valid."];
+      $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
       $_SESSION["old_input"] = [];
+      $_SESSION["blokir_form"] = true;
       header("Location: index.php#contact");
       exit;
     }

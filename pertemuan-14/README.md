@@ -655,3 +655,24 @@ Variabel pesan kesalahan: `$errors`
 
 **Catatan kendala:** 
 ["Tidak ada".] 
+
+## J.1 Memastikan Pemisahan Aksi Formulir 
+
+**Hasil pemeriksaan formulir tambah:** 
+
+- Nilai `aksi`: tambah 
+- Primary key: Tidak dikirimkan 
+
+**Hasil pemeriksaan formulir edit:** 
+- Nilai `aksi`: update 
+- Primary key: [2] 
+
+**Hasil pemeriksaan record tidak ditemukan:** 
+- Aksi UPDATE: Tidak dikirimkan 
+- Primary key UPDATE: Tidak dikirimkan 
+
+**Catatan hasil pemeriksaan:** 
+[Kode input hidden sudah tersedia tepat setelah elemen pembuka form (dari tahap D.3). Hasil pemeriksaan melalui Developer Tools menunjukkan formulir tambah mengirim aksi=tambah, formulir edit mengirim aksi=update beserta id record, dan mode edit dengan record tidak ditemukan tidak mengirim aksi maupun id. Tidak ada perubahan kode pada tahap ini.]
+
+**Status:** 
+[Selesai] 

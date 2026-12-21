@@ -710,3 +710,26 @@ Variabel pesan kesalahan: `$errors`
 [Kondisi `<?php if (!$blokirForm): ?>` ditambahkan sebelum elemen pembuka form dan `<?php endif; ?>` setelah `</form>`. Pada kondisi normal formulir ditampilkan. Ketika `$blokirForm` diset true secara sementara, formulir tidak ditampilkan. Setelah perintah sementara dihapus, formulir kembali ditampilkan.] 
 
 **Status:** [Selesai] 
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ 
+ 
+**Data record yang diuji:** 
+ - ID record: [2] 
+ - Nama sebelum UPDATE: [Nadiyah Salma] 
+ - Nama setelah UPDATE: [nanad] 
+ 
+**Hasil pengujian:** 
+ - Proses UPDATE: [Berhasil] 
+ - Pesan keberhasilan: [Ditampilkan] 
+ - Data terbaru pada READ: [Ditampilkan] 
+ - Kesesuaian data hasil READ: [Sesuai] 
+ 
+**Catatan hasil pengujian:** 
+ 
+[Record dipilih melalui tautan Edit, lalu atribut [nama dan semester] diubah dan dikirim dengan tombol Simpan Perubahan. Setelah redirect, pesan "Perubahan data berhasil disimpan." ditampilkan dan data terbaru muncul pada daftar kontak. Record lain tidak berubah, dan data tetap tersedia setelah halaman dimuat ulang.] 
+ 
+**Status:** [Berhasil] 
+ 
+**Catatan kendala:** 
+ 
+["Tidak ada".] 

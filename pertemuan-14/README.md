@@ -589,3 +589,21 @@ Variabel pesan kesalahan: `$errors`
 **Catatan kendala:** 
 
 ["Tidak ada".] 
+
+## I.3 Penentuan Sumber Nilai Formulir 
+**Hasil pemeriksaan kode:** 
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: [Sesuai] 
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: [Sesuai] 
+- `$minatForm` menggunakan sumber nilai yang sesuai: [Sesuai] 
+
+**Catatan hasil pemeriksaan:** 
+
+[Kondisi `$nilaiForm` dan `$minatForm` diubah dari `!empty($oldInput)` menjadi `($recordDitemukan && !$hasOldInput)`. Blok konversi `is_string($minatForm)` yang lama dihapus karena sudah digantikan oleh kondisi baru.] 
+
+**Status pemeriksaan:** 
+
+[Sesuai] 
+
+**Catatan kendala:** 
+
+["Tidak ada".] 

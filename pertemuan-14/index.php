@@ -424,15 +424,17 @@ if (isset($_GET["id"])) {
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Menentukan nilai awal formulir.
-$nilaiForm = !empty($oldInput)
-  ? $oldInput
-  : ($recordDitemukan ? $dataEdit : []);
-$minatForm = $nilaiForm["minat"] ?? [];
+// Menentukan mode formulir.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
 
-if (is_string($minatForm)) {
-  $minatForm = array_map("trim", explode(",", $minatForm));
-}
+// P14: Modif penentuan sumber nilai awal formulir.
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
+
+// P14: Modif mengubah data minat dari database menjadi larik.
+$minatForm = ($recordDitemukan && !$hasOldInput)
+  ? array_map("trim", explode(",", $dataEdit["minat"]))
+  : ($oldInput["minat"] ?? []);
 ?> 
 <!DOCTYPE html>
 <html lang="id">

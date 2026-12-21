@@ -293,9 +293,7 @@ $minatValid = array_values(array_unique($minatValid));
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
       }
-
       }
-    }
  
   $updateGagal = (
   $aksiForm === "update" &&
@@ -308,6 +306,7 @@ $tujuan = $updateGagal
 
 header("Location: " . $tujuan);
 exit;
+}
 
 // P12: Mengambil pesan sementara dari session setelah redirect.
 $statusValidasi = $_SESSION["status_validasi"] ?? "";

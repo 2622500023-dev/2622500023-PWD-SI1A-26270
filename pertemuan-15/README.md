@@ -84,3 +84,27 @@ tabel tidak termasuk dalam pembahasan P15.
 **Status pemeriksaan:** [Berhasil] 
  
 **Catatan kendala:** ["Tidak ada".] 
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak 
+ - Nama basis data: `db_pwd_2622500023` 
+ - Nama tabel: `tbl_kontak_2622500023` 
+ - Atribut primary key: `id` 
+ - Tipe data `id`: `INT` 
+ - `AUTO_INCREMENT`: [Ya] 
+ - Jumlah record saat pemeriksaan: [8] 
+ - Record yang tersedia untuk pengujian: [8] 
+ 
+**Hasil pemeriksaan:** 
+ - Basis data tersedia: [Ya] 
+ - Tabel kontak tersedia: [Ya] 
+ - Struktur atribut sesuai: [Ya] 
+ - Primary key dan `AUTO_INCREMENT` sesuai: [Ya] 
+ - Record kontak tersedia: [Ya] 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+[Basis data dan tabel kontak tersedia di phpMyAdmin. Atribut id bertipe INT, berstatus PRIMARY KEY, dan menggunakan AUTO_INCREMENT. Atribut nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan sesuai dengan struktur tabel praktikum sebelumnya. Terdapat [8] record yang dapat digunakan sebagai data uji pada operasi DELETE. Tidak ada impor ulang basis data pada tahap ini.] 
+ 
+**Status pemeriksaan:** [Berhasil] 
+ 
+**Catatan kendala:** ["Tidak ada".] 

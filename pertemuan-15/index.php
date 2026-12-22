@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     : "";
 
   // P14: Memvalidasi aksi formulir.
-  if (!in_array($aksiForm, ["tambah", "update"], true)) {
+  if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
   $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
   $_SESSION["blokir_form"] = true;
   header("Location: index.php#contact");

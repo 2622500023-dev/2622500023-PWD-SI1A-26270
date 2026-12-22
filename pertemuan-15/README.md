@@ -32,3 +32,19 @@ tabel tidak termasuk dalam pembahasan P15.
 - Fokus pengembangan: Penghapusan data melalui POST dan integrasi CRUD pada satu tabel. 
 - Status: Ruang lingkup pengembangan telah dipahami. 
 - Perubahan kode: Belum dilakukan pada tahap ini. 
+
+## B.1 Pemeriksaan Artefak P14 
+ - Direktori sumber: `pertemuan-14/` 
+ - Status aplikasi: [Dapat dijalankan] 
+ - Fitur READ: [Data berhasil ditampilkan] 
+ - Fitur CREATE: [Berhasil] 
+ - Fitur UPDATE: [Berhasil] 
+ - Fitur DELETE: Belum tersedia pada baseline P14. 
+ 
+**Catatan hasil pemeriksaan:** 
+ 
+[Aplikasi P14 dibuka melalui localhost setelah layanan Apache dan MySQL pada Laragon aktif. Tampilan profil, navigasi, formulir Kontak, dan daftar data kontak tampil sesuai. Data kontak berhasil ditampilkan melalui operasi READ. Formulir tambah berhasil menyimpan data baru (CREATE). Tautan Edit menampilkan data sesuai record yang dipilih, dan penyimpanan perubahan melalui formulir edit berhasil serta hasilnya muncul pada daftar data kontak (UPDATE). Operasi DELETE tidak diuji karena fitur tersebut belum tersedia pada artefak P14] 
+ 
+**Status pemeriksaan:** [Berhasil] 
+ 
+**Catatan kendala:** ["Tidak ada".] 

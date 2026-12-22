@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 20, 2026 at 02:25 PM
+-- Generation Time: Dec 22, 2026 at 04:16 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -45,7 +45,7 @@ CREATE TABLE `tbl_kontak_2622500023` (
 
 INSERT INTO `tbl_kontak_2622500023` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
 (1, 'Puteri Diana', '2622500023@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'jangan sia-siakan satu detikmu saat ini'),
-(2, 'Nadiyah Salma', '2622500007@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'keren si hobby codingan'),
+(2, 'nanad', '2622500007@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML, CSS', 'SI', 'keren si hobby codingan'),
 (3, 'Arini Susilawati ', '2622500002@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'mantap si hobby mtk dan desain'),
 (4, 'Elisa Putri', '2622500029@mahasiswa.atmaluhur.ac.id', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'cakep si feminim girl'),
 (5, 'Seonghyeon', 'seonghyeon@gmail.com', 1, '2026-11-17', 'saran', 'HTML,CSS', 'SI', 'ini gantengnya aku hhuy'),

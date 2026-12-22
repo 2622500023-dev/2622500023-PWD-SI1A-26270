@@ -161,3 +161,12 @@ tabel tidak termasuk dalam pembahasan P15.
 - Pengujian penghapusan dan pesan flash: Berhasil. 
 - Pemeriksaan data setelah halaman dimuat ulang: Berhasil.
 - Status: Selesai.
+
+### H. Persiapan UAS 
+ 
+- Ruang lingkup: Pengembangan aplikasi CRUD satu tabel. 
+- Materi: HTML, CSS, PHP, MySQLi, validasi, session, PRG, dan Git/GitHub. 
+- Durasi UAS: 100 menit. 
+- Lingkungan pengerjaan: Laragon dan localhost. 
+- Pengumpulan: Repositori GitHub dan LMS. 
+- Status: Persiapan teknis dan materi telah diperiksa. 
